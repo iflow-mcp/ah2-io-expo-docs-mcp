@@ -15,6 +15,10 @@ public/static/constants
 .swc
 out
 
+# worker test temp dir
+.worker-test
+.wrangler
+
 # yarn berry
 .pnp.*
 .yarn/*
@@ -30,3 +34,4 @@ public/llms-full.txt
 public/llms-eas.txt
 public/llms-sdk.txt
 scripts/generate-llms/talks.js
+public/llms-sdk-*.txt

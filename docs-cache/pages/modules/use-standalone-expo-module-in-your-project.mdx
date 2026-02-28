@@ -38,14 +38,16 @@ Once you have set up the basic monorepo structure, create a new module using `cr
 
 <Step label="2">
 
-### Set up workspace
+### Set up a workspace dependency
 
-Configure `autolinking` so your apps can use the new module. Add the following block to the **package.json** file in each app inside the **apps** directory:
+Add your native module from **packages** to your apps' dependencies. Update the **package.json** file in each app inside the **apps** directory that will use your native module and add your native module to the existing entries of dependencies:
 
 ```json package.json
-"expo": {
-  "autolinking": {
-    "nativeModulesDir": "../../packages"
+{
+  "dependencies": {
+    /* @hide ... */ /* @end */
+    "expo-settings": "*"
+    /* @hide ... */ /* @end */
   }
 }
 ```
@@ -170,8 +172,12 @@ Apart from publishing your module to npm, you can use it in your project in the 
 To test the published module in a new project, create a new app and install the module as a dependency by running the following command:
 
 <Terminal
-  cmdCopy="npx create-expo-app my-app && cd my-app && npx expo install expo-settings"
-  cmd={['$ npx create-expo-app my-app', '$ cd my-app', '$ npx expo install expo-settings']}
+  cmdCopy="npx create-expo-app@latest my-app --template default@sdk-55 && cd my-app && npx expo install expo-settings"
+  cmd={[
+    '$ npx create-expo-app@latest my-app --template default@sdk-55',
+    '$ cd my-app',
+    '$ npx expo install expo-settings',
+  ]}
 />
 
 You can now use the module in your app! To test it, edit **app/(tabs)/index.tsx** and render the text message from **expo-settings**.
